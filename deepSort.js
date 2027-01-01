@@ -45,6 +45,12 @@ function executeDeepSort (iterable, keyProperty = null, sortProperty = null, sor
 			propB = props.get(itemB, sortProperty);
 		}
 
+		if (sortMethod === `asc` || sortMethod === `desc`) {
+			const emptyA = propA === '' || propA === null;
+			const emptyB = propB === '' || propB === null;
+			if (emptyA || emptyB) return Number(emptyA) - Number(emptyB);
+		}
+
 		switch (sortMethod) {
 			case `comparator`:
 				return comparator({ propA, propB, itemA, itemB, iterable, keyProperty, sortProperty, sortDirection });
